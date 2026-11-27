@@ -1,402 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, user-scalable=no"
-    />
-    <title>James Shockley Portfolio - ShockleyJE</title>
-    <meta name="author" content="James Shockley" />
-    <meta
-      name="description"
-      content="Software Engineer Portfolio and Upcoming Events - Need help with your website, or Need a Web Developer or Software Engineer? Get in Touch Now!"
-    />
-    <meta
-      name="keywords"
-      content="james, shockley, Software Engineer, portfolio, javascript, node.js"
-    />
-    <link rel="stylesheet" href="assets/css/main.css" />
-    <link rel=“canonical” href=“https://shockleyje.com” />
-    <!-- FontAwesome FILES -->
-    <script
-      src="https://kit.fontawesome.com/170c91c28b.js"
-      crossorigin="anonymous"
-    ></script>
-    <link
-      rel="stylesheet"
-      href="//netdna.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Films, engineering, and writing by James Shockley.">
+  <meta property="og:title" content="James Shockley · Filmmaker and Software Engineer">
+  <meta property="og:description" content="Films, engineering, and writing by James Shockley.">
+  <meta property="og:image" content="https://www.shockleyje.com/images/selfie.jpg">
+  <title>James Shockley · Filmmaker and Software Engineer</title>
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css">
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
+  <script src="/assets/js/portfolio.js" defer></script>
+</head>
+<body class="portfolio">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-current="page">James Shockley</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#film">Film</a>
+        <a href="/#engineering">Engineering</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="icon-bar" aria-label="Quick links">
+        <a href="mailto:shockleyje@protonmail.com" aria-label="Email" title="Email"><span class="far fa-envelope" aria-hidden="true"></span></a>
+        <a href="https://calendar.proton.me/bookings#obEtj06nn93zBVM7-NRcvqBMzLV-N5bhG-AEz8Eh8pE=" aria-label="Schedule Chat" title="Schedule Chat"><span class="far fa-calendar" aria-hidden="true"></span></a>
+        <a href="https://linkedin.com/in/shockleyje" aria-label="LinkedIn" title="LinkedIn"><span class="fab fa-linkedin-in" aria-hidden="true"></span></a>
+        <a href="https://github.com/shockleyje" aria-label="GitHub" title="GitHub"><span class="fab fa-github" aria-hidden="true"></span></a>
+        <a href="/links" aria-label="Social links" title="Social links"><span class="fas fa-link" aria-hidden="true"></span></a>
+        <button type="button" class="theme-toggle" aria-label="Dark mode" title="Dark mode" aria-pressed="false" hidden><span class="far fa-moon" aria-hidden="true"></span></button>
+      </div>
+    </header>
 
-    <!-- FAVICON FILES -->
-    <link href="images/icons/fav/favicon.ico" rel="shortcut icon" />
-    <link
-      href="images/icons/fav/favicon-16x16.png"
-      rel="shortcut icon"
-      sizes="16x16"
-    />
-    <link
-      href="images/icons/fav/favicon-32x32.png"
-      rel="shortcut icon"
-      sizes="32x32"
-    />
-    <link
-      href="images/icons/fav/apple-touch-icon-192x192.png"
-      rel="apple-touch-icon"
-      sizes="192x192"
-    />
-    <link
-      href="images/icons/fav/apple-touch-icon-512x512.png"
-      rel="apple-touch-icon"
-      sizes="512x512"
-    />
-    <link href="images/icons/fav/apple-touch-icon.png" rel="apple-touch-icon" />
-
-    <!-- GOOGLE+ SEARCH CARD -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "url": "https://shockleyje.com/",
-        "logo": "https://shockleyje.com/images/Headshot2.png",
-        "founder": {
-          "@type": "Person",
-          "name": "James Shockley",
-          "jobTitle": "Software Engineer",
-          "hasOccupation": {
-            "@type": "Occupation",
-            "name": "Software Engineer",
-            "description": "Creates systems by designing, developing, and installing software and data solutions",
-            "estimatedSalary": [
-              {
-                "@type": "MonetaryAmountDistribution",
-                "name": "base",
-                "currency": "USD",
-                "duration": "P1Y",
-                "percentile10": "100000.5",
-                "percentile25": "115000",
-                "median": "130000.28",
-                "percentile75": "140000",
-                "percentile90": "160000"
-              }
-            ],
-            "mainEntityOfPage": {
-              "@type": "WebPage",
-              "lastReviewed": "2022-07-02T14:20:00-05:00"
-            },
-            "occupationLocation": [
-              {
-                "@type": "City",
-                "name": "Boston"
-              }
-            ]
-          },
-          "image": "https://shockleyje.com/images/Headshot2.png",
-          "url": "https://shockleyje.com/",
-          "description": "Need help with your website, or Need a Web Developer or Software Engineer? Get in Touch Now!",
-          "sameAs": [
-            "https://linkedin.com/in/shockleyje",
-            "https://twitter.com/Shockley_JE",
-            "https://github.com/shockleyje"
-          ]
-        },
-        "description": "Need help with your website, or Need a Web Developer or Software Engineer? Get in Touch Now!",
-        "name": "James Shockley",
-        "sameAs": [
-          "https://linkedin.com/in/shockleyje",
-          "https://twitter.com/Shockley_JE",
-          "https://github.com/shockleyje"
-        ]
-      }
-    </script>
-
-    <!-- OPEN GRAPH CARD -->
-    <meta property="og:url" content="http://www.shockleyje.com" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="James Shockley Portfolio - Shockleyje" />
-    <meta
-      property="og:description"
-      content="Need help with your website, or Need a Web Developer, Software Engineer, or Data Engineer? Get in Touch Now!"
-    />
-    <meta
-      property="og:image"
-      content="https://shockleyje.com/images/Headshot2.png"
-    />
-
-    <!-- TWITTER CARD -->
-
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:site" content="@Shockley_JE" />
-    <meta name="twitter:creator" content="@Shockley_JE" />
-    <meta
-      name="twitter:title"
-      content="James Shockley Portfolio - Shockleyje"
-    />
-    <meta
-      name="twitter:description"
-      content="Need help with your website, or Need a Web Developer, Software Engineer, or Data Engineer? Get in Touch Now!"
-    />
-    <meta
-      name="twitter:image"
-      content="https://shockleyje.com/images/Headshot2.png"
-    />
-  </head>
-  <body id="container" class="is-preload">
-    <!-- Wrapper -->
-    <div id="wrapper" style="overflow-x: hidden">
-      <!-- Main -->
-      <div id="main">
-        <div class="inner">
-          <!-- Header -->
-          <header id="header">
-            <a href="index.html" class="logo"
-              >Changing the World <strong>1 line of Code</strong> at a time</a
-            >
-            <ul class="icons">
-              <li>
-                <a
-                  name="Toggle Night Mode"
-                  title="Toggle Night Mode"
-                  onclick="change()"
-                  class="icon fa-moon"
-                  ><span class="label">Night-Mode</span></a
-                >
-              </li>
-              <li>
-                <a
-                  name="Send Email"
-                  title="Send Email"
-                  href="mailto:shockleyje@protonmail.com"
-                  class="icon fa-envelope"
-                  ><span class="label">Email</span></a
-                >
-              </li>
-              <li>
-                <a
-                  name="Schedule Call"
-                  title="Schedule Call"
-                  href="https://calendly.com/shockleyje/20min"
-                  class="icon fa-calendar"
-                  ><span class="label">Calendar</span></a
-                >
-              </li>
-              <li>
-                <a
-                  title="Twitter"
-                  target="_blank"
-                  href="https://twitter.com/Shockley_JE"
-                  class="icon brands fa-twitter"
-                  ><span class="label">Twitter</span></a
-                >
-              </li>
-              <li>
-                <a
-                  title="Linked-In"
-                  target="_blank"
-                  href="https://linkedin.com/in/shockleyje"
-                  class="icon brands fa-linkedin"
-                  ><span class="label">Linked-In</span></a
-                >
-              </li>
-              <li>
-                <a
-                  title="Github"
-                  target="_blank"
-                  href="https://github.com/shockleyje"
-                  class="icon brands fa-github"
-                  ><span class="label">Github</span></a
-                >
-              </li>
-              <li>
-                <a
-                  title="Angel List"
-                  target="_blank"
-                  href="https://angel.co/u/shockleyje"
-                  class="icon brands fa-angellist"
-                  ><span class="label">Angel List</span></a
-                >
-              </li>
-              <li>
-                <a
-                  title="Social Links"
-                  target="_blank"
-                  href="https://shockleyje.com/links"
-                  class="icon fa-star"
-                  ><span class="label">Social Links</span></a
-                >
-              </li>
-            </ul>
-          </header>
-
-          <!-- Banner -->
-          <section id="banner">
-            <div class="content">
-              <header>
-                <h1>
-                  Hi, I’m James,<br />
-                  Your Next Software Engineer
-                </h1>
-                <p>Ready to Change The World?</p>
-              </header>
-              <!-- <p>Mini Del-Blurb saying why anyone would want to click on that button below and learn more about me.</p> -->
-              <ul class="actions">
-                <li><a href="aboutme.html" class="button big">Meet Me</a></li>
-              </ul>
-            </div>
-            <span class="image object">
-              <img src="images/transparentHeadshot.jpg" alt="" />
-            </span>
-          </section>
-
-          <!-- Section -->
-          <section>
-            <header class="major">
-              <h2>Latest Projects</h2>
-            </header>
-            <div class="posts">
-              <article>
-                <a
-                  a
-                  target="_blank"
-                  href="https://shockleyje.com/Moviesquad"
-                  class="image"
-                  ><img src="images/moviesquad.gif" alt=""
-                /></a>
-                <h3>Moviesquad</h3>
-                <p>
-                  <strong
-                    >Javascript, React, Node.js, & Express.js, MongoDB</strong
-                  >
-                  - Collaborative, cross-platform & multi-service watchlist
-                  designed to respect your time and get out of your squads
-                  way<br /><strong>Demo account</strong>: demo@demo.com<br /><strong
-                    >Demo password</strong
-                  >: demopass
-                </p>
-                <ul class="actions">
-                  <li>
-                    <a
-                      name="Moviesquad"
-                      target="_blank"
-                      href="https://shockleyje.com/Moviesquad"
-                      class="button"
-                      >Visit</a
-                    >
-                  </li>
-                </ul>
-              </article>
-              <article>
-                <a
-                  target="_blank"
-                  href="https://shockleyje.github.io/tim-client-portfolio/"
-                  class="image"
-                  ><img src="images/client-1.png" alt=""
-                /></a>
-                <h3>Client Portfolio - Tim Simpson Jr. Design</h3>
-                <p>
-                  <strong>Javascript, HTML, CSS</strong> - Static portfolio
-                  website for a freelance client, built with HTML, CSS and
-                  Javascript
-                </p>
-                <ul class="actions">
-                  <li>
-                    <a
-                      name="Client Portfolio"
-                      target="_blank"
-                      href="https://shockleyje.github.io/tim-client-portfolio/"
-                      class="button"
-                      >View</a
-                    >
-                  </li>
-                </ul>
-              </article>
-            </div>
-          </section>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Filmmaker &amp; software engineer</p>
+          <h1 id="hero-title">James Shockley</h1>
+          <p class="hero-intro">Building startups taught me how to get an idea off the ground. I set the standards for AI-enabled software engineering at my current startup, and recognized an opportunity to do the same in film production challenges like scheduling, casting, and ideation iteration, so I can give more of my attention to story and the people making it.</p>
         </div>
+        <figure class="portrait">
+          <img src="/images/selfie.jpg" width="600" height="600" alt="James Shockley crouching on a rock beside the water" fetchpriority="high">
+        </figure>
+      </section>
+
+      <div class="work-index">
+        <section id="engineering" aria-labelledby="engineering-title">
+          <h2 id="engineering-title">Engineering</h2>
+          <p>I was the founding engineer at Neurelo. Now I’m building Motif, software for the people who design buildings.</p>
+          <div class="text-links">
+            <a href="/resume">Résumé <span aria-hidden="true">↗</span></a>
+            <a href="/aboutme.html">About me <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+        <section aria-labelledby="writing-title">
+          <h2 id="writing-title">Writing</h2>
+          <p>Notes on making films and building software.</p>
+          <div class="text-links">
+            <a href="/blog/hello-world/">Hello world <span aria-hidden="true">→</span></a>
+            <a href="/blog/">All posts <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
       </div>
 
-      <!-- Sidebar -->
-      <div id="sidebar">
-        <div class="inner">
-          <!-- Search -->
-          <section id="search" class="alt">
-            <form method="post" action="#">
-              <input type="text" name="query" id="query" placeholder="Search" />
-            </form>
-          </section>
-
-          <!-- Menu -->
-
-          <!-- Section -->
-          <section>
-            <header class="major">
-              <h2>Get in touch</h2>
-            </header>
-            <p>Reach out and let's start a conversation!</p>
-            <ul class="contact">
-              <li class="icon solid fa-envelope">
-                <a
-                  name="Email"
-                  target="_blank"
-                  href="mailto:ShockleyJE@protonmail.com"
-                  >ShockleyJE@ProtonMail.com</a
-                >
-              </li>
-              <li class="icon solid fa-calendar">
-                <a
-                  name="Schedule"
-                  target="_blank"
-                  href="https://calendly.com/shockleyje/20min"
-                  >Schedule 20 Minutes</a
-                >
-              </li>
-              <li class="icon brands fa-twitter">
-                <a
-                  name="Twitter"
-                  target="_blank"
-                  href="https://twitter.com/shockley_je"
-                  >shockleyje.com/Twitter</a
-                >
-              </li>
-              <li class="icon brands fa-linkedin">
-                <a
-                  name="Linked-In"
-                  target="_blank"
-                  href="https://linkedin.com/in/shockleyje"
-                  >shockleyje.com/LinkedIn</a
-                >
-              </li>
-              <li class="icon brands fa-github">
-                <a
-                  name="Github"
-                  target="_blank"
-                  href="https://github.com/shockleyje"
-                  >shockleyje.com/Github</a
-                >
-              </li>
-            </ul>
-          </section>
-
-          <!-- Footer -->
-          <footer id="footer">
-            <p class="copyright">
-              <em>&copy; ShockleyJE</em>. All rights reserved.
-            </p>
-          </footer>
+      <section class="film-section" id="film" aria-labelledby="film-title">
+        <div class="section-heading">
+          <h2 id="film-title">Current Film Projects</h2>
         </div>
-      </div>
-    </div>
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>The Male Gays</h3>
+            <p>What if, suddenly, the Republican party &amp; MAGA didn't just accept being gay, but it became the latest virtue signal?</p>
+            <div class="feature-links">
+              <a class="feature-link feature-link-primary" href="/themalegays/script">Read the script <span aria-hidden="true">↗</span></a>
+              <a class="feature-link" href="/themalegays/deck">View the deck <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </section>
 
-    <!-- Scripts -->
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/browser.min.js"></script>
-    <script src="assets/js/breakpoints.min.js"></script>
-    <script src="assets/js/util.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.8.0/gsap.min.js"></script>
-    <script src="assets/js/main.js"></script>
-    <script type="text/javascript" src="snowstorm.js">
-      snowStorm.autoStart = false;
-    </script>
-  </body>
-  <!--Editorial by HTML5 UP-->
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Get in touch</h2>
+        <ul class="contact-links">
+          <li><a href="mailto:shockleyje@protonmail.com">shockleyje@protonmail.com</a></li>
+          <li><a href="https://calendar.proton.me/bookings#obEtj06nn93zBVM7-NRcvqBMzLV-N5bhG-AEz8Eh8pE=">Schedule Chat <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://linkedin.com/in/shockleyje">LinkedIn</a></li>
+          <li><a href="https://github.com/shockleyje">GitHub</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© James Shockley</span>
+      <a href="/links">Social links <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</body>
 </html>
