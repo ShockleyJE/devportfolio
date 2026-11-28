@@ -15,10 +15,6 @@
   margin-top: 1rem;
 }
 
-.wardrobe-look > p {
-  margin: 0 0 1rem;
-}
-
 .wardrobe-images {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
@@ -53,17 +49,6 @@
 }
 
 @media print {
-  @page {
-    @top-left {
-      content: "THE MALE GAYS · CARNAL MAGA HORDE";
-      font: 8pt "DM Sans", sans-serif;
-    }
-  }
-
-  .wardrobe-look:nth-of-type(3) {
-    break-before: page;
-  }
-
   .wardrobe-look {
     break-inside: avoid;
     margin-top: .6rem;
@@ -76,7 +61,7 @@
   }
 
   .wardrobe-images img, .wardrobe-coat-crop {
-    height: 1.48in;
+    height: 1.2in;
   }
 
   .wardrobe-images {
