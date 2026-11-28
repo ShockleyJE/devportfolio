@@ -1,0 +1,80 @@
+.wardrobe > header {
+  max-width: 65ch;
+}
+
+.wardrobe h2, .wardrobe h3 {
+  margin: 0 0 .4rem;
+  font: 400 clamp(1.8rem, 4vw, 2.5rem)/1.1 var(--wordmark);
+}
+
+.wardrobe h3 {
+  font-size: 1.8rem;
+}
+
+.wardrobe-look {
+  margin-top: 1rem;
+}
+
+.wardrobe-look > p {
+  margin: 0 0 1rem;
+}
+
+.wardrobe-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: .75rem;
+}
+
+.wardrobe-images figure {
+  margin: 0;
+  text-align: center;
+}
+
+.wardrobe-images img, .wardrobe-coat-crop {
+  display: block;
+  width: 100%;
+  height: 11rem;
+  border-radius: .4rem;
+  background: #fff;
+  object-fit: contain;
+}
+
+.wardrobe-coat-crop {
+  overflow: hidden;
+}
+
+.wardrobe-coat-crop img {
+  width: auto;
+  max-width: none;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  clip-path: inset(0 33.3333%);
+}
+
+.wardrobe-images figcaption {
+  margin-top: .3rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+@media print {
+  .wardrobe-look {
+    break-inside: avoid;
+    margin-top: .6rem;
+    padding: .65rem;
+  }
+
+  .wardrobe {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  .wardrobe-images img, .wardrobe-coat-crop {
+    height: 1.15in;
+  }
+
+  .wardrobe-images figcaption {
+    font-size: 9pt;
+  }
+}
