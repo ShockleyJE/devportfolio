@@ -85,6 +85,10 @@
     height: 1.48in;
   }
 
+  .wardrobe-images {
+    grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+  }
+
   .wardrobe-images figcaption {
     font-size: 9pt;
   }
