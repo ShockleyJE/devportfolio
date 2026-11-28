@@ -52,12 +52,6 @@
   clip-path: inset(0 33.3333%);
 }
 
-.wardrobe-images figcaption {
-  margin-top: .3rem;
-  color: var(--muted);
-  font-size: .9rem;
-}
-
 @media print {
   @page {
     @top-left {
@@ -87,9 +81,5 @@
 
   .wardrobe-images {
     grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
-  }
-
-  .wardrobe-images figcaption {
-    font-size: 9pt;
   }
 }
