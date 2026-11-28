@@ -1,0 +1,253 @@
+.casting-shell {
+  max-width: 59rem;
+}
+
+.casting-main {
+  padding-block: clamp(2rem, 6vw, 4.25rem);
+}
+
+.casting-intro {
+  margin-bottom: 1.5rem;
+}
+
+.casting-intro h1 {
+  margin: 0;
+  font: 400 clamp(3.25rem, 7vw, 5.5rem)/1 var(--wordmark);
+  overflow-wrap: anywhere;
+}
+
+.casting-intro .eyebrow {
+  margin-bottom: .55rem;
+}
+
+.casting-card {
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+}
+
+.audition-event {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  background: linear-gradient(115deg, var(--wash), var(--paper));
+  border-inline-start: .25rem solid var(--accent);
+}
+
+.audition-event h2, .parts h2 {
+  margin: 0;
+  font: 400 clamp(1.85rem, 4vw, 2.75rem)/1.1 var(--wordmark);
+}
+
+.audition-event p {
+  margin: .35rem 0 0;
+  color: var(--muted);
+}
+
+.audition-event address {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 1.75rem;
+  font-style: normal;
+}
+
+.parts {
+  margin-top: 2.75rem;
+}
+
+.casting-group {
+  margin-top: 1.5rem;
+}
+
+.casting-group + .casting-group {
+  margin-top: 2.25rem;
+}
+
+.casting-group h3 {
+  margin: 0;
+  font: 400 1.65rem/1.2 var(--wordmark);
+}
+
+.casting-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.role-card h4 {
+  margin: 0 0 .6rem;
+  font: 700 1.2rem/1.3 var(--heading);
+}
+
+.role-card p {
+  margin: .8rem 0;
+}
+
+.role-card .role-action {
+  margin: auto 0 0;
+}
+
+.casting-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.casting-badge {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .1rem .6rem;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.casting-badge-open {
+  background: var(--wash);
+  color: var(--accent);
+}
+
+.casting-back {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  text-underline-offset: .18em;
+}
+
+.side-intro .casting-badges {
+  margin: .8rem 0 1rem;
+}
+
+.screenplay {
+  max-width: 49rem;
+  padding: clamp(1rem, 5vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  font: 1rem/1.4 "Courier New", Courier, monospace;
+  overflow-wrap: anywhere;
+}
+
+.script-header {
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.screenplay p {
+  margin: 0 0 1em;
+}
+
+.script-header p, .script-note p:last-child {
+  margin: 0;
+}
+
+.script-note {
+  margin: 1em 0;
+  color: var(--muted);
+}
+
+.screenplay .script-boundary {
+  color: var(--accent);
+  font-weight: bold;
+  margin: 1em 0;
+}
+
+.scene-heading {
+  margin: 0 0 1em;
+  font: inherit;
+  font-weight: bold;
+  break-after: avoid;
+}
+
+.dialogue {
+  margin-inline: 16% 12%;
+  break-inside: avoid;
+}
+
+.dialogue .cue {
+  margin: 0 0 0 20%;
+}
+
+@media (max-width: 38rem) {
+  .audition-event, .casting-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .audition-event address {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .dialogue {
+    margin-inline: 9% 4%;
+  }
+}
+
+@page {
+  size: letter;
+  margin: .55in .75in .55in 1in;
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 10pt "Courier New", Courier, monospace;
+  }
+}
+
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --paper: white;
+    --ink: black;
+    --muted: black;
+    --accent: black;
+    --line: #aaa;
+  }
+
+  .site-header, .skip-link, .side-intro {
+    display: none;
+  }
+
+  .site-shell, .casting-shell, .screenplay {
+    width: auto;
+    max-width: none;
+  }
+
+  .casting-main, .screenplay {
+    padding: 0;
+    border: 0;
+  }
+
+  .screenplay {
+    font-size: 12pt;
+    line-height: 1.15;
+  }
+
+  .script-header, .script-note {
+    break-inside: avoid;
+  }
+
+  .screenplay p, .scene-heading {
+    margin-bottom: .5em;
+  }
+
+  .script-header p, .dialogue .cue {
+    margin-bottom: 0;
+  }
+
+  .screenplay .script-boundary {
+    margin-block: .5em;
+  }
+
+  .script-excerpt > :nth-last-child(2) {
+    break-after: avoid;
+  }
+
+  .dialogue {
+    margin-inline: 15% 9%;
+  }
+}
