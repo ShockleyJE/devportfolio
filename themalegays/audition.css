@@ -146,6 +146,10 @@
   margin: 0;
 }
 
+.audition-cut {
+  margin-top: 1.5em;
+}
+
 .script-note {
   margin: 1em 0;
   color: var(--muted);
@@ -229,6 +233,11 @@
 
   .script-header, .script-note {
     break-inside: avoid;
+  }
+
+  .audition-cut + .audition-cut {
+    break-before: page;
+    margin-top: 0;
   }
 
   .screenplay p, .scene-heading {
