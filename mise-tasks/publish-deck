@@ -1,28 +1,40 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+#MISE description="Regenerate themalegays/deck/ from an Obsidian Advanced Slides export, copying the media the export leaves behind"
+#USAGE flag "--export <path>" help="Advanced Slides export directory (default: the vault's export/The Male Gays - Pitch Deck)"
+#USAGE flag "--vault <path>" help="Vault holding the deck's media (default: $MONOREPO_ROOT/repos/film-projects)"
+
 """Turn an Obsidian Advanced Slides export into the hosted deck at themalegays/deck/.
 
 Advanced Slides writes an index.html whose media paths are plain siblings, but it copies
 none of that media into the export directory. A fresh export is therefore always missing
 every image and the lighting-test video. It also leaves the page wired to Obsidian's own
 preview window, which throws on each slide change in a real browser, and leaves the title
-empty. This script fixes all three, so re-exporting the deck is one command.
-
-    python3 tools/publish-deck.py \
-        "../film-projects/export/The Male Gays - Pitch Deck" \
-        ../film-projects
+empty. This task fixes all three, so re-exporting the deck is one command.
 
 Re-running is safe: the destination is replaced wholesale and the patches are idempotent.
-The script exits non-zero if the export references a file it cannot find, so a deck that
+The task exits non-zero if the export references a file it cannot find, so a deck that
 would ship with broken media fails here instead of on the site.
 """
 
-import argparse
+from __future__ import annotations
+
+import os
 import re
 import shutil
 import sys
 from pathlib import Path
 
-DEST = Path(__file__).resolve().parent.parent / "themalegays" / "deck"
+PREFIX = "[devportfolio]"
+
+SITE = Path(__file__).resolve().parents[1]
+DEST = SITE / "themalegays" / "deck"
+
+DEFAULT_VAULT = Path(os.environ.get("MONOREPO_ROOT", "..")) / "repos" / "film-projects"
+DEFAULT_EXPORT_RELATIVE = Path("export") / "The Male Gays - Pitch Deck"
 
 MEDIA_ATTRIBUTES = ("src", "href", "poster", "data-background-image", "data-background-video")
 EXTERNAL_PREFIXES = ("http://", "https://", "data:", "app://", "#", "/")
@@ -46,10 +58,12 @@ OBSIDIAN_POST_GUARDED = (
 )
 
 
-def copy_export(export: Path) -> None:
-    if DEST.exists():
-        shutil.rmtree(DEST)
-    shutil.copytree(export, DEST)
+def log(msg: str) -> None:
+    print(f"{PREFIX} {msg}")
+
+
+def err(msg: str) -> None:
+    print(f"{PREFIX} {msg}", file=sys.stderr)
 
 
 def referenced_paths(html: str) -> set[str]:
@@ -80,39 +94,50 @@ def copy_media(html: str, vault: Path) -> list[str]:
     return missing
 
 
-def patch_html(html: str) -> str:
+def patch_html(html: str) -> str | None:
     if "publish-deck: head" not in html:
         if "<title></title>" not in html:
-            sys.exit("index.html has no empty <title> to replace; the export format changed.")
+            err("index.html has no empty <title> to replace; the export format changed")
+            return None
         html = html.replace("    <title></title>\n", HEAD, 1)
     return html.replace(OBSIDIAN_POST, OBSIDIAN_POST_GUARDED)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("export", type=Path, help="the Advanced Slides export directory")
-    parser.add_argument("vault", type=Path, help="the film-projects vault holding the media")
-    args = parser.parse_args()
+    vault = Path(os.environ.get("usage_vault") or DEFAULT_VAULT)
+    export = Path(os.environ.get("usage_export") or vault / DEFAULT_EXPORT_RELATIVE)
 
-    index = args.export / "index.html"
-    if not index.is_file():
-        return int(bool(sys.stderr.write(f"no index.html in {args.export}\n"))) or 1
-
-    copy_export(args.export)
-    published = DEST / "index.html"
-    html = patch_html(published.read_text(encoding="utf-8"))
-    published.write_text(html, encoding="utf-8")
-
-    missing = copy_media(html, args.vault)
-    if missing:
-        print(f"{len(missing)} referenced files are not in {args.vault}:", file=sys.stderr)
-        for ref in missing:
-            print(f"  {ref}", file=sys.stderr)
+    if not vault.is_dir():
+        err(f"vault not found: {vault}")
+        err("run 'mise run bootstrap' from the runtime root to materialize it")
         return 1
 
-    print(f"published {len(referenced_paths(html))} referenced files to {DEST}")
+    index = export / "index.html"
+    if not index.is_file():
+        err(f"no index.html in {export}")
+        err("export the deck from Obsidian with Advanced Slides first")
+        return 1
+
+    if DEST.exists():
+        shutil.rmtree(DEST)
+    shutil.copytree(export, DEST)
+
+    published = DEST / "index.html"
+    html = patch_html(published.read_text(encoding="utf-8"))
+    if html is None:
+        return 1
+    published.write_text(html, encoding="utf-8")
+
+    missing = copy_media(html, vault)
+    if missing:
+        err(f"{len(missing)} referenced files are not in {vault}:")
+        for ref in missing:
+            err(f"  {ref}")
+        return 1
+
+    log(f"published {len(referenced_paths(html))} referenced files to {DEST.relative_to(SITE)}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

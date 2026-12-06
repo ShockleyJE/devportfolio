@@ -1,0 +1,10 @@
+# devportfolio's own config. The runtime resolves this as a monorepo config root, so
+# these tasks run as `mise run '//repos/devportfolio:<task>'` from the runtime root and
+# plain `mise run <task>` from here.
+#
+# No [tools] block: the runtime root already pins python and uv, which is all the
+# file-based tasks here need. Pin a tool here only when this site needs one the runtime
+# does not, and pin it exactly.
+
+[task_config]
+includes = ["mise-tasks"]
