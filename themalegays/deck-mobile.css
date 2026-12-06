@@ -2,6 +2,16 @@
   display: none;
 }
 
+/* Center the cast-title animation's 2.25:1 end-state inside the 16:9 slide. */
+.reveal .pitch-sentinel .pitch-sentinel-bar-top,
+.reveal .pitch-sentinel .pitch-sentinel-bar-bottom {
+  height: 75.5px;
+}
+
+.reveal .pitch-sentinel .pitch-sentinel-card {
+  top: 75.5px;
+}
+
 /*
  * Keep the cinematography stills in a real grid container. WebKit can collapse
  * replaced elements that participate in the parent grid through display: contents,
