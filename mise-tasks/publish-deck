@@ -32,6 +32,7 @@ PREFIX = "[devportfolio]"
 
 SITE = Path(__file__).resolve().parents[1]
 DEST = SITE / "themalegays" / "deck"
+MOBILE_STYLESHEET = SITE / "themalegays" / "deck-mobile.css"
 
 DEFAULT_VAULT = Path(os.environ.get("MONOREPO_ROOT", "..")) / "repos" / "film-projects"
 DEFAULT_EXPORT_RELATIVE = Path("export") / "The Male Gays - Pitch Deck"
@@ -47,7 +48,17 @@ HEAD = """    <!-- publish-deck: head -->
     <meta property="og:description" content="Pitch deck for The Male Gays, a short film by James Shockley." />
     <meta property="og:image" content="https://www.shockleyje.com/themalegays/deck/The%20Male%20Gays%20-%20Cover.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="../deck-mobile.css" />
     <!-- /publish-deck: head -->
+"""
+
+MOBILE_GATE = """    <!-- publish-deck: mobile orientation gate -->
+    <aside class="deck-orientation-gate" role="status" aria-label="Rotate your phone to view the pitch deck">
+      <span class="deck-orientation-icon" aria-hidden="true"></span>
+      <strong>Turn your phone sideways</strong>
+      <span>This deck is designed as a widescreen presentation.</span>
+    </aside>
+    <!-- /publish-deck: mobile orientation gate -->
 """
 
 # Obsidian's preview listens on this origin. In a browser the deck is not framed, so every
@@ -100,6 +111,11 @@ def patch_html(html: str) -> str | None:
             err("index.html has no empty <title> to replace; the export format changed")
             return None
         html = html.replace("    <title></title>\n", HEAD, 1)
+    if "publish-deck: mobile orientation gate" not in html:
+        if "<body>" not in html:
+            err("index.html has no <body> for the mobile orientation gate; the export format changed")
+            return None
+        html = html.replace("<body>\n", "<body>\n" + MOBILE_GATE, 1)
     return html.replace(OBSIDIAN_POST, OBSIDIAN_POST_GUARDED)
 
 
@@ -116,6 +132,9 @@ def main() -> int:
     if not index.is_file():
         err(f"no index.html in {export}")
         err("export the deck from Obsidian with Advanced Slides first")
+        return 1
+    if not MOBILE_STYLESHEET.is_file():
+        err(f"mobile stylesheet not found: {MOBILE_STYLESHEET}")
         return 1
 
     if DEST.exists():

@@ -1,0 +1,74 @@
+.deck-orientation-gate {
+  display: none;
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  body {
+    background:
+      radial-gradient(circle at 50% 32%, rgba(200, 57, 46, 0.17), transparent 34%),
+      #171717;
+  }
+
+  body > .reveal {
+    visibility: hidden;
+  }
+
+  .deck-orientation-gate {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.85rem;
+    box-sizing: border-box;
+    padding: 2rem;
+    color: #f3ebdd;
+    font-family: "Courier New", Courier, monospace;
+    text-align: center;
+  }
+
+  .deck-orientation-gate strong {
+    max-width: 16rem;
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .deck-orientation-gate > span:last-child {
+    max-width: 19rem;
+    color: #c9bdac;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .deck-orientation-icon {
+    position: relative;
+    width: 3.2rem;
+    height: 5.1rem;
+    border: 0.18rem solid #f3ebdd;
+    border-radius: 0.55rem;
+    box-shadow: 0 0 0 0.08rem rgba(0, 0, 0, 0.4);
+    animation: deck-rotate-phone 2.6s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .deck-orientation-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.35rem;
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: currentColor;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  @keyframes deck-rotate-phone {
+    0%, 18% { transform: rotate(0deg); }
+    42%, 72% { transform: rotate(90deg); }
+    96%, 100% { transform: rotate(0deg); }
+  }
+}
