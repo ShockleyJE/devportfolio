@@ -11,9 +11,9 @@
 
 Advanced Slides writes an index.html whose media paths are plain siblings, but it copies
 none of that media into the export directory. A fresh export is therefore always missing
-every image and the lighting-test video. It also leaves the page wired to Obsidian's own
-preview window, which throws on each slide change in a real browser, and leaves the title
-empty. This task fixes all three, so re-exporting the deck is one command.
+every image, custom font, and the lighting-test video. It also leaves the page wired to
+Obsidian's own preview window, which throws on each slide change in a real browser, and
+leaves the title empty. This task fixes these export gaps, so re-exporting the deck is one command.
 
 Re-running is safe: the destination is replaced wholesale and the patches are idempotent.
 The task exits non-zero if the export references a file it cannot find, so a deck that
@@ -81,6 +81,7 @@ def referenced_paths(html: str) -> set[str]:
     refs: set[str] = set()
     for attribute in MEDIA_ATTRIBUTES:
         refs.update(re.findall(rf'{attribute}="([^"]+)"', html))
+    refs.update(re.findall(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)", html))
     local = set()
     for ref in refs:
         if ref.startswith(EXTERNAL_PREFIXES):
