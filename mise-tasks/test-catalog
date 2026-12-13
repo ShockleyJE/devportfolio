@@ -1,0 +1,105 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+#MISE description="Test static gear rendering, prices, stock checks and public field boundaries in isolation"
+
+from __future__ import annotations
+
+import json
+import runpy
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+SITE = Path(__file__).resolve().parents[1]
+BUILD = runpy.run_path(str(SITE / "mise-tasks/build"))
+BUILD_SITE = BUILD["build"]
+PARSE = BUILD["parse"]
+
+
+class CatalogTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.part = {"manufacturer": "Demo & Co", "model": "Example <1>", "quantity": 2}
+        self.model = dict(
+            self.part, category="Lighting", capabilities="Blue", includes="Case",
+            daily=10000, weekend=14550, weekly=23000,
+        )
+        self.package = {"name": "Sample", "description": "Test set", "daily": 16500, "items": [self.part]}
+        self.data = {"items": [self.model], "packages": [self.package]}
+
+    def test_render_and_rebuild(self) -> None:
+        with TemporaryDirectory() as folder:
+            site = Path(folder)
+            gear = site / "gear"
+            (gear / "packages").mkdir(parents=True)
+            catalog = gear / "index.html"
+            packages = gear / "packages/index.html"
+            for page in (catalog, packages):
+                page.write_text((SITE / page.relative_to(site)).read_text(encoding="utf-8"), encoding="utf-8")
+            original = catalog.read_bytes()
+            source = gear / "catalog.json"
+            source.write_text(json.dumps(self.data), encoding="utf-8")
+            self.assertEqual(BUILD_SITE(site, apply=False, check=True), 1)
+            self.assertEqual(catalog.read_bytes(), original)
+            self.assertEqual(BUILD_SITE(site, apply=True, check=False), 0)
+            self.assertEqual(BUILD_SITE(site, apply=False, check=True), 0)
+            listing = catalog.read_text(encoding="utf-8")
+            kit = packages.read_text(encoding="utf-8")
+            for phrase in ("$100 / day", "$145.50 / weekend", "$230 / week", "2 × Demo &amp; Co Example &lt;1&gt;",
+                           "Includes Case", "/gear/packages/#kit-0", "Demo%20%26%20Co%20Example%20%3C1%3E"):
+                self.assertIn(phrase, listing)
+            self.assertIn("$165 / day", kit)
+            self.assertIn("/gear/#item-0", kit)
+            self.assertNotIn("<1>", listing + kit)
+            self.model.update(daily=None, weekly=None, weekend=None)
+            source.write_text(json.dumps(self.data), encoding="utf-8")
+            BUILD_SITE(site, apply=True, check=False)
+            self.assertIn("By quote", catalog.read_text(encoding="utf-8"))
+            self.assertNotIn("$100", catalog.read_text(encoding="utf-8"))
+            source.write_text('{"items":[],"packages":[]}', encoding="utf-8")
+            BUILD_SITE(site, apply=True, check=False)
+            for page in (catalog, packages):
+                self.assertNotIn("Demo", page.read_text(encoding="utf-8"))
+            source.write_text('{"items":[],"items":[],"packages":[]}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                BUILD_SITE(site, apply=False, check=True)
+            source.write_text('{"items":[],"packages":[]}', encoding="utf-8")
+            (site / "fixture.sqlite").touch()
+            with self.assertRaises(ValueError):
+                BUILD_SITE(site, apply=False, check=True)
+
+    def test_unknown_fields(self) -> None:
+        for row in (self.data, self.package, self.model, self.part):
+            row["unapproved"] = "value"
+            with self.assertRaises(ValueError):
+                PARSE(self.data)
+            del row["unapproved"]
+
+    def test_missing_or_excess_assets(self) -> None:
+        for part in (dict(self.part, quantity=3), dict(self.part, model="Unknown")):
+            self.package["items"] = [part]
+            with self.assertRaises(ValueError):
+                PARSE(self.data)
+        self.package["items"] = [self.part, self.part]
+        with self.assertRaises(ValueError):
+            PARSE(self.data)
+
+    def test_invalid_models(self) -> None:
+        for mistake in ({"daily": True}, {"daily": -1}, {"weekly": 1.2}, {"category": "Unknown"},
+                        {"quantity": 0}, {"model": "Serial #abc"}, {"includes": "test@example.invalid"}):
+            with self.assertRaises(ValueError):
+                PARSE(dict(self.data, items=[self.model | mistake]))
+        with self.assertRaises(ValueError):
+            PARSE(dict(self.data, items=[self.model, self.model]))
+
+
+def main() -> int:
+    tests = unittest.defaultTestLoader.loadTestsFromTestCase(CatalogTests)
+    return int(not unittest.TextTestRunner(verbosity=2).run(tests).wasSuccessful())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

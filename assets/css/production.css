@@ -1,0 +1,122 @@
+.production main {
+  --space: clamp(2.25rem, 5vw, 4.25rem);
+  overflow-wrap: anywhere;
+}
+
+.production .site-nav [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.production main a:not(.feature-link) {
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: .22em;
+}
+
+.production main button { cursor: pointer; }
+.production .feature-link:not(.feature-link-primary):not(:hover) { background: transparent; }
+.production .feature-links { margin-top: 1.4rem; }
+.production .contact-section { margin-top: var(--space); }
+.production .contact-section p { max-width: 45rem; }
+.production main > div.text-links { margin-block: var(--space); }
+
+.production h1 {
+  font: 400 clamp(3.25rem, 6.5vw, 5.8rem)/.98 var(--wordmark);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.production h2 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); letter-spacing: -.03em; }
+.production .hero-intro { max-width: 45rem; margin-top: 1.15rem; }
+.production .page-intro { margin-block: var(--space); }
+
+.cinema, .inquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: var(--space);
+  align-items: center;
+  margin-block: var(--space);
+}
+
+.cinema h1 { font-size: clamp(3rem, 6.8vw, 5rem); }
+.cinema figure { margin: 0; }
+.cinema video { display: block; width: 100%; height: auto; background: #000; }
+.cinema figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; }
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem clamp(1.25rem, 3vw, 3rem);
+  margin-bottom: var(--space);
+}
+
+.services article { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.services h2 { font-size: clamp(1.28rem, 2vw, 1.6rem); }
+.services p, .kits p { color: var(--muted); margin: .75rem 0 0; }
+
+.categories { margin-block: 1.4rem; }
+.categories a { display: inline-block; padding-block: .2rem; }
+.category { margin-block: 2rem; }
+.category h2 { padding-bottom: .75rem; border-bottom: 2px solid var(--accent); }
+.category ul, .kit ul { margin: 0; padding: 0; list-style: none; }
+.item, .kit {
+  display: grid;
+  gap: .6rem 1.5rem;
+  padding-block: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.item { grid-template-columns: minmax(0, 1fr) auto; }
+.item h3, .kit h3 { font-size: 1.18rem; line-height: 1.26; }
+.item p { color: var(--muted); font-size: .95rem; margin: .28rem 0 0; }
+.item .rate { text-align: right; }
+.item .rate a { display: block; }
+.item:target, .kit:target { background: var(--wash); }
+.rate { font-variant-numeric: tabular-nums; }
+.rate a { display: inline-block; padding-block: .15rem; }
+.kit {
+  grid-template-columns: 1fr 1.2fr;
+  margin-top: 1.3rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+.kit .rate { color: var(--ink); margin: 1rem 0; }
+.kit li { padding-bottom: .35rem; }
+
+.inquiry { align-items: start; }
+.inquiry .page-intro, .inquiry form p { margin: 0; }
+.inquiry form {
+  display: grid;
+  gap: 1rem 1.2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.inquiry .wide, .inquiry form p { grid-column: 1 / -1; }
+.inquiry form p { color: var(--muted); font-size: .95rem; }
+.inquiry label { font-weight: 700; }
+.production :is(input, select, textarea) {
+  display: block;
+  margin-top: .25rem;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: .55rem .7rem;
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.45 var(--sans);
+}
+.production textarea { resize: vertical; }
+.production ::placeholder { color: var(--muted); opacity: 1; }
+
+@media (max-width: 50rem) {
+  .production .site-nav { width: 100%; order: 3; }
+  .cinema, .inquiry, .services { grid-template-columns: minmax(0, 1fr); }
+  .cinema h1 { font-size: clamp(2.5rem, 11vw, 4.75rem); }
+  .inquiry h1 { font-size: clamp(3.1rem, 9vw, 4.75rem); }
+}
+
+@media (max-width: 38rem) {
+  .item, .kit, .inquiry form { grid-template-columns: minmax(0, 1fr); }
+  .item .rate { text-align: left; }
+  .item .rate p { display: inline-block; margin-inline: .75rem 0; }
+}

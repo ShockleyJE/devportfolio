@@ -1,0 +1,17 @@
+# Only the public equipment export belongs in this site.
+*.sqlite*
+*.db
+*.db-*
+*.csv
+*.bak
+.env*
+private/
+receipts/
+invoices/
+backups/
+/gear/*
+!/gear/catalog.json
+!/gear/index.html
+!/gear/packages/
+/gear/packages/*
+!/gear/packages/index.html

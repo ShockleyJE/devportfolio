@@ -1,0 +1,266 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+#MISE description="Validate the public gear export and preview static catalog and package pages"
+#USAGE flag "--apply" help="Refresh the generated portions of both pages"
+#USAGE flag "--check" help="Fail if generated pages need refreshing"
+
+"""Build only from the public export. No database or credentials belong on the site."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from dataclasses import dataclass
+from html import escape
+from pathlib import Path
+from textwrap import indent
+from urllib.parse import quote
+
+SITE = Path(__file__).resolve().parents[1]
+CATEGORIES = (
+    "Camera", "Lenses", "Lighting", "Grip", "Modifiers", "Audio", "Power",
+    "Monitoring", "Wireless video", "Production accessories",
+)
+START = "<!-- build:catalog -->"
+END = "<!-- /build:catalog -->"
+
+
+@dataclass(frozen=True)
+class Item:
+    manufacturer: str
+    model: str
+    quantity: int
+    category: str
+    capabilities: str
+    includes: str
+    daily: int | None
+    weekend: int | None
+    weekly: int | None
+
+    @property
+    def label(self) -> str:
+        return f"{self.manufacturer} {self.model}"
+
+
+@dataclass(frozen=True)
+class Package:
+    name: str
+    description: str
+    daily: int | None
+    contents: dict[int, int]
+
+
+def unique_fields(pairs: list[tuple[str, object]]) -> dict:
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise ValueError("Duplicate JSON key in export")
+    return record
+
+
+def fields(row: object, names: str) -> None:
+    if not isinstance(row, dict) or row.keys() != set(names.split()):
+        raise ValueError(f"Expected exactly these public fields: {names}")
+
+
+def rows(value: object) -> list:
+    if not isinstance(value, list):
+        raise ValueError("Expected an array of public records")
+    return value
+
+
+def copy_text(value: object, *, optional: bool = False) -> str:
+    if not isinstance(value, str) or (not optional and not value.strip()):
+        raise ValueError("Expected public display text")
+    if re.search(r"@|https?://|\b(serial|invoice|receipt|refund|purchase|acquisition)\b|\d{3}-\d{7}-\d{7}", value, re.I):
+        raise ValueError("Possible non-public data in display text, review the export")
+    return value.strip()
+
+
+def quantity(value: object) -> int:
+    if type(value) is not int or value <= 0:
+        raise ValueError("Expected a positive whole quantity")
+    return value
+
+
+def rate(value: object) -> int | None:
+    if value is not None and (type(value) is not int or value <= 0):
+        raise ValueError("Expected positive integer cents or null")
+    return value
+
+
+def parse(data: dict) -> tuple[list[Item], list[Package]]:
+    fields(data, "items packages")
+    items = []
+    lookup = {}
+    for entry in rows(data["items"]):
+        fields(entry, "manufacturer model quantity category capabilities includes daily weekend weekly")
+        if entry["category"] not in CATEGORIES:
+            raise ValueError("Unrecognized equipment category")
+        item = Item(
+            copy_text(entry["manufacturer"]), copy_text(entry["model"]),
+            quantity(entry["quantity"]), entry["category"],
+            copy_text(entry["capabilities"], optional=True), copy_text(entry["includes"], optional=True),
+            rate(entry["daily"]), rate(entry["weekend"]), rate(entry["weekly"]),
+        )
+        key = item.manufacturer, item.model
+        if key in lookup:
+            raise ValueError("Repeated model, combine quantities in the export")
+        lookup[key] = len(items)
+        items.append(item)
+
+    packages = []
+    for entry in rows(data["packages"]):
+        fields(entry, "name description daily items")
+        name = copy_text(entry["name"])
+        if any(package.name == name for package in packages):
+            raise ValueError("Package names must be unique")
+        contents = {}
+        for part in rows(entry["items"]):
+            fields(part, "manufacturer model quantity")
+            key = copy_text(part["manufacturer"]), copy_text(part["model"])
+            index = lookup.get(key)
+            number = quantity(part["quantity"])
+            if index is None or number > items[index].quantity or index in contents:
+                raise ValueError("Missing, overbooked or duplicate item in package")
+            contents[index] = number
+        if not contents:
+            raise ValueError("An equipment package must include equipment")
+        packages.append(Package(name, copy_text(entry["description"]), rate(entry["daily"]), contents))
+    return items, packages
+
+
+def price(cents: int | None, period: str) -> str:
+    if cents is None:
+        return "By quote"
+    dollars, fraction = divmod(cents, 100)
+    suffix = f".{fraction:02d}" if fraction else ""
+    return f"${dollars:,}{suffix} / {period}"
+
+
+def inquiry(label: str, action: str) -> str:
+    return f'<a href="/contact/#gear={quote(label, safe="")}" aria-label="{action} for {escape(label)}">{action}</a>'
+
+
+def render_item(index: int, item: Item, packages: list[Package]) -> str:
+    related = [
+        f'<a href="/gear/packages/#kit-{i}">{escape(package.name)}</a>'
+        for i, package in enumerate(packages) if index in package.contents
+    ]
+    notes = []
+    if item.capabilities:
+        notes.append(f"<p>{escape(item.capabilities)}</p>")
+    if item.includes:
+        notes.append(f"<p>Includes {escape(item.includes)}</p>")
+    if related:
+        notes.append(f'<p>In {" · ".join(related)}</p>')
+    rates = [f'<strong>{price(item.daily, "day")}</strong>']
+    for value, period in ((item.weekend, "weekend"), (item.weekly, "week")):
+        if value is not None:
+            rates.append(f"<p>{price(value, period)}</p>")
+    return f"""<li class="item" id="item-{index}">
+  <div>
+    <h3>{item.quantity} × {escape(item.label)}</h3>
+    {''.join(notes)}
+  </div>
+  <div class="rate">
+    {''.join(rates)}
+    {inquiry(item.label, 'Request details')}
+  </div>
+</li>"""
+
+
+def catalog_html(items: list[Item], packages: list[Package]) -> str:
+    if not items:
+        return "<p>Send me your shot list and I’ll confirm the available equipment for your dates.</p>"
+    links = []
+    sections = []
+    for category in CATEGORIES:
+        entries = [render_item(i, item, packages) for i, item in enumerate(items) if item.category == category]
+        if not entries:
+            continue
+        slug = category.lower().replace(" ", "-")
+        links.append(f'<a href="#{slug}">{category}</a>')
+        sections.append(f'<section class="category" aria-labelledby="{slug}">\n'
+                        f'  <h2 id="{slug}">{category}</h2>\n  <ul>\n'
+                        + indent("\n".join(entries), "    ") + "\n  </ul>\n</section>")
+    return ('<p>Equipment rates are per unit in USD. I quote labor separately.</p>\n'
+            '<nav class="categories text-links" aria-label="Equipment categories">\n'
+            + indent("\n".join(links), "  ") + "\n</nav>\n" + "\n".join(sections))
+
+
+def packages_html(items: list[Item], packages: list[Package]) -> str:
+    if not packages:
+        return "<p>Ask for a tailored equipment list and quote for your production.</p>"
+    sections = []
+    for index, package in enumerate(packages):
+        parts = [
+            f'<li><a href="/gear/#item-{i}">{number} × {escape(items[i].label)}</a></li>'
+            for i, number in package.contents.items()
+        ]
+        sections.append(f"""<article class="kit" id="kit-{index}">
+  <div>
+    <h3>{escape(package.name)}</h3>
+    <p>{escape(package.description)}</p>
+    <p class="rate"><strong>{price(package.daily, 'day')}</strong> · Equipment only</p>
+    {inquiry(package.name, 'Request a quote')}
+  </div>
+  <ul>
+{indent(chr(10).join(parts), '    ')}
+  </ul>
+</article>""")
+    return "\n".join(sections)
+
+
+def refresh(original: str, content: str) -> str:
+    if original.count(START) != 1 or original.count(END) != 1 or original.index(END) < original.index(START):
+        raise ValueError("Expected one catalog region per page")
+    prefix, _, rest = original.partition(START)
+    spaces = prefix.split("\n")[-1]
+    return prefix + START + "\n" + indent(content, spaces) + "\n" + spaces + END + rest.partition(END)[2]
+
+
+def build(site: Path, *, apply: bool, check: bool) -> int:
+    if apply and check:
+        raise ValueError("Use either --apply or --check")
+    gear = site / "gear"
+    allowed = {".", "index.html", "catalog.json", "packages", "packages/index.html"}
+    for path in site.rglob("*"):
+        if path.is_relative_to(gear) and path.relative_to(gear).as_posix() not in allowed:
+            raise ValueError("Unexpected file under gear. Review the public directory.")
+        if path.is_symlink() or path.suffix.lower() in {".db", ".csv", ".bak"} or ".sqlite" in path.name.lower():
+            raise ValueError("Remove private data files or symlinks from the public checkout")
+    source = (gear / "catalog.json").read_text(encoding="utf-8")
+    items, packages = parse(json.loads(source, object_pairs_hook=unique_fields))
+    pages = {
+        gear / "index.html": catalog_html(items, packages),
+        gear / "packages/index.html": packages_html(items, packages),
+    }
+    changes = {}
+    for path, content in pages.items():
+        original = path.read_text(encoding="utf-8")
+        result = refresh(original, content)
+        if result != original:
+            changes[path] = result
+    print(f"{len(items)} models, {len(packages)} packages, {len(changes)} pages to refresh", file=sys.stderr)
+    for path, html in changes.items():
+        print("Writing" if apply else "Would write", path.relative_to(site), file=sys.stderr)
+        if apply:
+            path.write_text(html, encoding="utf-8")
+    return int(check and bool(changes))
+
+
+def main() -> int:
+    try:
+        return build(SITE, apply=os.getenv("usage_apply") == "true", check=os.getenv("usage_check") == "true")
+    except (OSError, ValueError) as error:
+        print(f"Build stopped: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

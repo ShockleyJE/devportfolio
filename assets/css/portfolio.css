@@ -353,3 +353,8 @@ h1, h2, h3 {
   .feature-links { gap: .5rem; }
   .feature-link { padding-inline: .65rem; }
 }
+
+@media (max-width: 23rem) {
+  .site-nav { gap: .2rem .45rem; justify-content: space-between; }
+  .site-nav a { font-size: .8rem; }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact James Shockley about cinematography, lighting and production equipment for your next Colorado shoot.">
+  <meta property="og:title" content="Project inquiries · James Shockley">
+  <meta property="og:description" content="Contact James Shockley about cinematography, lighting and production equipment for your next Colorado shoot.">
+  <meta property="og:image" content="https://www.shockleyje.com/themalegays/deck/The%20Male%20Gays%20-%20Lighting%20Test%20-%20Letterboxed.jpg">
+  <title>Project inquiries · James Shockley</title>
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css">
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
+  <link rel="stylesheet" href="/assets/css/production.css">
+  <script src="/assets/js/portfolio.js" defer></script>
+  <script src="/assets/js/inquiry.js" defer></script>
+</head>
+<body class="portfolio production">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="/">James Shockley</a>
+      <nav class="site-nav" aria-label="Film production">
+        <a href="/#film">Film</a>
+        <a href="/services/">Services</a>
+        <a href="/gear/">Gear</a>
+        <a href="/gear/packages/">Packages</a>
+        <a href="/contact/" aria-current="page">Contact</a>
+      </nav>
+      <div class="icon-bar">
+        <a href="mailto:shockleyje@protonmail.com" aria-label="Email" title="Email"><span class="far fa-envelope" aria-hidden="true"></span></a>
+        <button type="button" class="theme-toggle" aria-label="Dark mode" title="Dark mode" aria-pressed="false" hidden><span class="far fa-moon" aria-hidden="true"></span></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="inquiry">
+        <header class="page-intro">
+          <p class="eyebrow">Project inquiries</p>
+          <h1>Tell me about your shoot.</h1>
+          <p class="hero-intro">Share the story, the location and the kind of help you need. Rough dates and a budget range are enough to start.</p>
+          <p>Write directly to <a id="email" href="mailto:shockleyje@protonmail.com">shockleyje@protonmail.com</a> or <a href="https://calendar.proton.me/bookings#obEtj06nn93zBVM7-NRcvqBMzLV-N5bhG-AEz8Eh8pE=">schedule a chat</a>.</p>
+          <noscript><p>Include your name, organization, project type, requested services and any equipment needs in your email.</p></noscript>
+        </header>
+
+        <form id="inquiry" hidden>
+          <p>Fields marked * are required. Your draft stays on this page until you open it in your email app or copy it.</p>
+          <label>Name *
+            <input name="Name" required autocomplete="name" maxlength="100">
+          </label>
+          <label>Organization
+            <input name="Organization" autocomplete="organization" maxlength="120">
+          </label>
+          <label class="wide">Email *
+            <input name="Email" type="email" required autocomplete="email" maxlength="254">
+          </label>
+          <label>Project type *
+            <select name="Project type" required>
+              <option value="">Choose a type</option>
+              <option>Short film</option>
+              <option>Interview</option>
+              <option>Documentary</option>
+              <option>Branded content</option>
+              <option>Music video</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Budget range
+            <input name="Budget" maxlength="100" placeholder="Range or undecided">
+          </label>
+          <label>Desired dates
+            <input name="Dates" maxlength="150" placeholder="Include prep days">
+          </label>
+          <label>Location
+            <input name="Location" maxlength="180" placeholder="City or region">
+          </label>
+          <label class="wide">Project description *
+            <textarea name="Project" required rows="4" maxlength="2400" placeholder="What are we filming and who is it for?"></textarea>
+          </label>
+          <label class="wide">Requested services *
+            <input name="Services" required maxlength="250" placeholder="DP, camera operation, lighting…">
+          </label>
+          <label class="wide">Equipment requirements
+            <textarea name="Equipment" rows="2" maxlength="750" placeholder="A package, specific gear or help choosing"></textarea>
+          </label>
+          <div class="wide">
+            <button type="submit" class="feature-link feature-link-primary">Review email draft <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+
+      <section id="draft" class="contact-section" aria-labelledby="draft-title" hidden>
+        <h2 id="draft-title" tabindex="-1">Your email draft</h2>
+        <p>Nothing has been sent or booked. Review the details, then send the draft from your email account to shockleyje@protonmail.com.</p>
+        <textarea id="message" aria-label="Draft text" rows="12" readonly></textarea>
+        <div class="feature-links">
+          <a class="feature-link feature-link-primary" id="compose">Open email app</a>
+          <button type="button" class="feature-link" id="copy">Copy draft</button>
+          <a href="#inquiry">Edit details</a>
+        </div>
+        <p role="status" id="feedback"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="/">© James Shockley</a>
+      <a href="/#contact">Other ways to reach me</a>
+    </footer>
+  </div>
+</body>
+</html>
