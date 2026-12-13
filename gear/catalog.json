@@ -1,11 +1,363 @@
 {
   "items": [
     {
+      "category": "Audio",
+      "manufacturer": "Auray",
+      "model": "RSSMCAM45 spacer sleeve",
+      "quantity": 1,
+      "capabilities": "For shotgun microphone mounts",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Audio",
+      "manufacturer": "DJI",
+      "model": "Mic Mini two-person kit",
+      "quantity": 1,
+      "capabilities": "2.4 GHz",
+      "includes": "Two transmitters and receiver",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Audio",
+      "manufacturer": "JOBY",
+      "model": "Wavo Plus",
+      "quantity": 1,
+      "capabilities": "On-camera microphone",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Audio",
+      "manufacturer": "Kopul",
+      "model": "M4003RC coiled XLR cable",
+      "quantity": 1,
+      "capabilities": "3 to 18 inches, angled female end",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Audio",
+      "manufacturer": "Kopul",
+      "model": "Studio Elite 4000 XLR, 25 ft",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Audio",
+      "manufacturer": "Kopul",
+      "model": "Studio Elite 4000 XLR, 50 ft",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Audio",
+      "manufacturer": "Sony",
+      "model": "MDR-7506 headphones",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Camera",
+      "manufacturer": "Sony",
+      "model": "FX5",
+      "quantity": 1,
+      "capabilities": "Cinema camera",
+      "includes": "XLR handle unit",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
       "category": "Grip",
       "manufacturer": "Amazon Basics",
       "model": "Sandbag",
       "quantity": 4,
       "capabilities": "Fill required",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Impact",
+      "model": "40 inch grip arm",
+      "quantity": 1,
+      "capabilities": "Chrome",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Impact",
+      "model": "Aluminum mid-range boom arm",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Impact",
+      "model": "B-EBPS-S steel boom arm",
+      "quantity": 1,
+      "capabilities": "With ear",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Impact",
+      "model": "Hex stud grip head kit",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "Super clamp with ratchet handle",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Impact",
+      "model": "LS96HABI stand",
+      "quantity": 2,
+      "capabilities": "9.5 ft, air cushioned",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Impact",
+      "model": "LSCTB40BK C-stand kit",
+      "quantity": 2,
+      "capabilities": "40 inch, black",
+      "includes": "Turtle base and grip arm",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Impact",
+      "model": "Locking caster set",
+      "quantity": 2,
+      "capabilities": "25 mm legs",
+      "includes": "Three casters",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "JOBY",
+      "model": "PodZilla Large",
+      "quantity": 1,
+      "capabilities": "Tabletop tripod",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Quasar Science",
+      "model": "Q-Block",
+      "quantity": 2,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "SmallRig",
+      "model": "2158 universal magic arm",
+      "quantity": 4,
+      "capabilities": "Ball heads",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "SmallRig",
+      "model": "4488 HawkLock H21 arm",
+      "quantity": 1,
+      "capabilities": "Ball heads",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "SmallRig",
+      "model": "5238 wooden side handle",
+      "quantity": 1,
+      "capabilities": "Combined 1/4 and 3/8 inch screw",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "SmallRig",
+      "model": "Cold shoe monitor mount",
+      "quantity": 1,
+      "capabilities": "Swivel and tilt",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "SmallRig",
+      "model": "HawkLock cage kit for Sony FX5",
+      "quantity": 1,
+      "capabilities": "XLR handle configuration",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "SmallRig",
+      "model": "NATO monitor mount",
+      "quantity": 1,
+      "capabilities": "Swivel and tilt",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "SmallRig",
+      "model": "SR007 HawkLock Shoulder Rig Pro",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Syrp",
+      "model": "Magic Carpet Carbon slider",
+      "quantity": 1,
+      "capabilities": "48 inches",
+      "includes": "Short carbon track extension",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Syrp",
+      "model": "Magic Carpet carbon short track",
+      "quantity": 2,
+      "capabilities": "2 ft",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Tilta",
+      "model": "Boulder cart mounting strap, gray",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Tilta",
+      "model": "Boulder cart mounting strap, yellow",
+      "quantity": 2,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Tilta",
+      "model": "Circular wooden side handle",
+      "quantity": 1,
+      "capabilities": "1/4 inch screw",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Grip",
+      "manufacturer": "Vello",
+      "model": "4 inch cold shoe extension",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Lenses",
+      "manufacturer": "DZOFilm",
+      "model": "Arcana anamorphic three-lens set",
+      "quantity": 1,
+      "capabilities": "PL mount, titanium finish",
+      "includes": "32 mm, 45 mm and 75 mm",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Lenses",
+      "manufacturer": "DZOFilm",
+      "model": "Octopus II adapter",
+      "quantity": 1,
+      "capabilities": "PL lens to Sony E",
       "includes": "",
       "daily": null,
       "weekend": null,
@@ -23,11 +375,110 @@
       "weekly": null
     },
     {
+      "category": "Lenses",
+      "manufacturer": "Vivitar",
+      "model": "82 mm close-up macro kit",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Lighting",
+      "manufacturer": "Aputure",
+      "model": "Accent B7c",
+      "quantity": 1,
+      "capabilities": "RGBWW practical bulb",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Lighting",
+      "manufacturer": "CamBee",
+      "model": "Professional RGB 600 two-panel kit",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "Two panels, stands and power adapters",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
       "category": "Lighting",
       "manufacturer": "NEEWER",
       "model": "SL90C",
       "quantity": 2,
       "capabilities": "9 W RGB panel, 2700 to 7500 K",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Lighting",
+      "manufacturer": "Nanlite",
+      "model": "FS-300C",
+      "quantity": 2,
+      "capabilities": "RGB LED monolight",
+      "includes": "Reflector and power cord",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Lighting",
+      "manufacturer": "Quasar Science",
+      "model": "Crossfade X",
+      "quantity": 2,
+      "capabilities": "2 ft bi-color linear light",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Modifiers",
+      "manufacturer": "Angler",
+      "model": "Collapsible silver reflector",
+      "quantity": 1,
+      "capabilities": "22 inches",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Modifiers",
+      "manufacturer": "Impact",
+      "model": "7 inch diffuser sock",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Modifiers",
+      "manufacturer": "Impact",
+      "model": "PortaFrame scrim flag kit",
+      "quantity": 1,
+      "capabilities": "24 × 36 inches",
+      "includes": "Frames, nets, silks and blocker",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Modifiers",
+      "manufacturer": "Matthews",
+      "model": "Bleached muslin",
+      "quantity": 1,
+      "capabilities": "6 × 6 ft overhead fabric",
       "includes": "",
       "daily": null,
       "weekend": null,
@@ -57,10 +508,65 @@
     },
     {
       "category": "Modifiers",
+      "manufacturer": "Savage",
+      "model": "Chroma-key green muslin",
+      "quantity": 2,
+      "capabilities": "5 × 7 ft",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Modifiers",
       "manufacturer": "amaran",
       "model": "Octa Dome 120",
       "quantity": 1,
       "capabilities": "Bowens mount softbox",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Monitoring",
+      "manufacturer": "NEEWER",
+      "model": "F700",
+      "quantity": 1,
+      "capabilities": "7 inch touchscreen",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Monitoring",
+      "manufacturer": "Portkeys",
+      "model": "LS7P",
+      "quantity": 1,
+      "capabilities": "7 inch HDMI and SDI monitor",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Monitoring",
+      "manufacturer": "Portkeys",
+      "model": "PT5 III",
+      "quantity": 1,
+      "capabilities": "5.4 inch HDMI touchscreen",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Power",
+      "manufacturer": "Fremo",
+      "model": "X300 portable power station",
+      "quantity": 1,
+      "capabilities": "",
       "includes": "",
       "daily": null,
       "weekend": null,
@@ -73,6 +579,28 @@
       "quantity": 2,
       "capabilities": "Four NP-F charging slots",
       "includes": "100 W wall charger and USB-C cable",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Power",
+      "manufacturer": "Sony",
+      "model": "NP-SA100",
+      "quantity": 1,
+      "capabilities": "2670 mAh",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "CHAUVET DJ",
+      "model": "Hurricane Haze 1DX",
+      "quantity": 1,
+      "capabilities": "Water-based hazer, subject to venue approval",
+      "includes": "",
       "daily": null,
       "weekend": null,
       "weekly": null
@@ -112,11 +640,55 @@
     },
     {
       "category": "Production accessories",
+      "manufacturer": "CineBags",
+      "model": "CB07 AC Pouch XL",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
       "manufacturer": "DGK Color Tools",
       "model": "DKC-Pro chart set",
       "quantity": 1,
       "capabilities": "White balance and color reference",
       "includes": "Pair of 5 × 7 inch charts",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Elvid",
+      "model": "9-section production slate",
+      "quantity": 1,
+      "capabilities": "Dry erase",
+      "includes": "Soft case",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Elvid",
+      "model": "RG-179 slim SDI cable",
+      "quantity": 1,
+      "capabilities": "2 ft",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Hoya",
+      "model": "ProND EX three-filter kit",
+      "quantity": 1,
+      "capabilities": "82 mm",
+      "includes": "",
       "daily": null,
       "weekend": null,
       "weekly": null
@@ -134,6 +706,94 @@
     },
     {
       "category": "Production accessories",
+      "manufacturer": "Lexar",
+      "model": "Professional GOLD CFexpress 4.0 Type A",
+      "quantity": 1,
+      "capabilities": "2 TB",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Lexar",
+      "model": "Workflow CFexpress 4.0 Type A reader",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Peak Design",
+      "model": "Travel Camera Cube, medium",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Pelican",
+      "model": "AEGIS Double Modpak AV case",
+      "quantity": 2,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Pelican",
+      "model": "AEGIS Single Modpak AV case",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Pelican",
+      "model": "Vault V525 with padded dividers",
+      "quantity": 1,
+      "capabilities": "25 L roller",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Proaim",
+      "model": "Professional Cube rolling case",
+      "quantity": 1,
+      "capabilities": "For up to three C-stands",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Sensei",
+      "model": "77 to 82 mm step-up ring",
+      "quantity": 2,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
       "manufacturer": "SmallRig",
       "model": "Leather camera shoulder strap",
       "quantity": 1,
@@ -142,9 +802,116 @@
       "daily": null,
       "weekend": null,
       "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Syrp",
+      "model": "Genie Micro",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Syrp",
+      "model": "Soft carry bag for short track",
+      "quantity": 2,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Tiffen",
+      "model": "Large belt filter pouch",
+      "quantity": 1,
+      "capabilities": "Four filters, 62 to 82 mm",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Wireless video",
+      "manufacturer": "Accsoon",
+      "model": "CineView HE",
+      "quantity": 1,
+      "capabilities": "Wireless video transmission system",
+      "includes": "Transmitter and receiver",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Wireless video",
+      "manufacturer": "Accsoon",
+      "model": "CineView SE",
+      "quantity": 1,
+      "capabilities": "Wireless video transmission system",
+      "includes": "Transmitter and receiver",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
     }
   ],
   "packages": [
+    {
+      "name": "Camera day",
+      "description": "I’ll plan and operate a single FX5 with a 40 mm prime, shoulder rig and on-camera monitor. We’ll check the shot list, media handoff and power needs in prep.",
+      "daily": null,
+      "items": [
+        {
+          "manufacturer": "SmallRig",
+          "model": "SR007 HawkLock Shoulder Rig Pro",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Viltrox",
+          "model": "AF 40 mm f/2.5 FE",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Lexar",
+          "model": "Professional GOLD CFexpress 4.0 Type A",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Lexar",
+          "model": "Workflow CFexpress 4.0 Type A reader",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Portkeys",
+          "model": "LS7P",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "SmallRig",
+          "model": "NATO monitor mount",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "SmallRig",
+          "model": "HawkLock cage kit for Sony FX5",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Sony",
+          "model": "FX5",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Sony",
+          "model": "NP-SA100",
+          "quantity": 1
+        }
+      ]
+    },
     {
       "name": "Color accents",
       "description": "Two compact RGB panels for details and practical accents, with a color reference for the camera team.",
@@ -159,6 +926,83 @@
           "manufacturer": "NEEWER",
           "model": "SL90C",
           "quantity": 2
+        }
+      ]
+    },
+    {
+      "name": "Interview and branded content",
+      "description": "I’ll light and film a single-camera interview with a soft key and two wireless microphones. We’ll confirm sound coverage, tripod and room acoustics before the shoot.",
+      "daily": null,
+      "items": [
+        {
+          "manufacturer": "SmallRig",
+          "model": "SR007 HawkLock Shoulder Rig Pro",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Viltrox",
+          "model": "AF 40 mm f/2.5 FE",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "amaran",
+          "model": "Octa Dome 120",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "DJI",
+          "model": "Mic Mini two-person kit",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Impact",
+          "model": "LS96HABI stand",
+          "quantity": 2
+        },
+        {
+          "manufacturer": "Lexar",
+          "model": "Professional GOLD CFexpress 4.0 Type A",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Lexar",
+          "model": "Workflow CFexpress 4.0 Type A reader",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Nanlite",
+          "model": "FS-300C",
+          "quantity": 2
+        },
+        {
+          "manufacturer": "Portkeys",
+          "model": "LS7P",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "SmallRig",
+          "model": "NATO monitor mount",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "SmallRig",
+          "model": "HawkLock cage kit for Sony FX5",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Sony",
+          "model": "FX5",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Sony",
+          "model": "MDR-7506 headphones",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Sony",
+          "model": "NP-SA100",
+          "quantity": 1
         }
       ]
     },
@@ -180,6 +1024,135 @@
         {
           "manufacturer": "Nanlite",
           "model": "Bowens projection attachment, 25° to 45°",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "name": "Lighting and grip",
+      "description": "I’ll shape a scene with two RGB fixtures, a softbox and flags. We’ll review the space, power and ballast before deciding where to rig.",
+      "daily": null,
+      "items": [
+        {
+          "manufacturer": "amaran",
+          "model": "Octa Dome 120",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Impact",
+          "model": "LS96HABI stand",
+          "quantity": 2
+        },
+        {
+          "manufacturer": "Impact",
+          "model": "LSCTB40BK C-stand kit",
+          "quantity": 2
+        },
+        {
+          "manufacturer": "Impact",
+          "model": "PortaFrame scrim flag kit",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Nanlite",
+          "model": "FS-300C",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "name": "Narrative cinematography",
+      "description": "I’ll test the three anamorphic focal lengths with your blocking, light the scene and set up a wireless director feed. We’ll plan support, power and crew around the location.",
+      "daily": null,
+      "items": [
+        {
+          "manufacturer": "SmallRig",
+          "model": "SR007 HawkLock Shoulder Rig Pro",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "DZOFilm",
+          "model": "Arcana anamorphic three-lens set",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Accsoon",
+          "model": "CineView SE",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "amaran",
+          "model": "Octa Dome 120",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "DZOFilm",
+          "model": "Octopus II adapter",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Impact",
+          "model": "LS96HABI stand",
+          "quantity": 2
+        },
+        {
+          "manufacturer": "Impact",
+          "model": "LSCTB40BK C-stand kit",
+          "quantity": 2
+        },
+        {
+          "manufacturer": "Impact",
+          "model": "PortaFrame scrim flag kit",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Lexar",
+          "model": "Professional GOLD CFexpress 4.0 Type A",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Lexar",
+          "model": "Workflow CFexpress 4.0 Type A reader",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Nanlite",
+          "model": "FS-300C",
+          "quantity": 2
+        },
+        {
+          "manufacturer": "Portkeys",
+          "model": "LS7P",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Portkeys",
+          "model": "PT5 III",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "SmallRig",
+          "model": "Cold shoe monitor mount",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "SmallRig",
+          "model": "NATO monitor mount",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "SmallRig",
+          "model": "HawkLock cage kit for Sony FX5",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Sony",
+          "model": "FX5",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Sony",
+          "model": "NP-SA100",
           "quantity": 1
         }
       ]
