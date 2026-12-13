@@ -120,3 +120,16 @@
   .item .rate { text-align: left; }
   .item .rate p { display: inline-block; margin-inline: .75rem 0; }
 }
+
+.gear-search { display: block; max-width: 44rem; }
+.gear-search label { font-weight: 700; }
+.gear-search div {
+  display: flex;
+  align-items: stretch;
+  gap: .6rem;
+  margin-block: .3rem;
+}
+.production .gear-search input { min-width: 0; margin: 0; }
+.gear-search button { flex: none; }
+.gear-search p { margin: 0; color: var(--muted); font-size: .95rem; }
+.category > a { display: inline-block; margin-top: .75rem; font-size: .9rem; }

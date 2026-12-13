@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/assets/css/portfolio.css">
   <link rel="stylesheet" href="/assets/css/production.css">
   <script src="/assets/js/portfolio.js" defer></script>
+  <script src="/assets/js/catalog.js" defer></script>
 </head>
 <body class="portfolio production">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -42,6 +43,15 @@
           <a class="feature-link" href="/gear/packages/">View packages</a>
         </div>
       </header>
+
+      <search class="gear-search" aria-label="Equipment" hidden>
+        <label for="gear-query">Search equipment</label>
+        <div>
+          <input id="gear-query" type="search" placeholder="Model or category" autocomplete="off">
+          <button type="button" class="feature-link" aria-label="Clear search">Clear</button>
+        </div>
+        <p role="status" aria-atomic="true"></p>
+      </search>
 
       <!-- build:catalog -->
       <p>Equipment rates are per unit in USD. I quote labor separately.</p>
