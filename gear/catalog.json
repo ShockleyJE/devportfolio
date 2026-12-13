@@ -1,1 +1,210 @@
-{"items": [], "packages": []}
+{
+  "items": [
+    {
+      "category": "Grip",
+      "manufacturer": "Amazon Basics",
+      "model": "Sandbag",
+      "quantity": 4,
+      "capabilities": "Fill required",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Lenses",
+      "manufacturer": "Viltrox",
+      "model": "AF 40 mm f/2.5 FE",
+      "quantity": 1,
+      "capabilities": "Sony E mount",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Lighting",
+      "manufacturer": "NEEWER",
+      "model": "SL90C",
+      "quantity": 2,
+      "capabilities": "9 W RGB panel, 2700 to 7500 K",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Modifiers",
+      "manufacturer": "Nanlite",
+      "model": "Bowens projection attachment, 25° to 45°",
+      "quantity": 1,
+      "capabilities": "Variable beam for compatible Bowens fixtures",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Modifiers",
+      "manufacturer": "SUPON",
+      "model": "60 × 80 inch diffusion panel",
+      "quantity": 1,
+      "capabilities": "Collapsible diffusion",
+      "includes": "Carrying bag",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Modifiers",
+      "manufacturer": "amaran",
+      "model": "Octa Dome 120",
+      "quantity": 1,
+      "capabilities": "Bowens mount softbox",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Power",
+      "manufacturer": "NEEWER",
+      "model": "NW-F4",
+      "quantity": 2,
+      "capabilities": "Four NP-F charging slots",
+      "includes": "100 W wall charger and USB-C cable",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Cable Matters",
+      "model": "Coiled HDMI, 1 to 3 ft",
+      "quantity": 2,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Cable Matters",
+      "model": "Coiled micro HDMI, 1 to 3 ft",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "Cable Matters",
+      "model": "Coiled mini HDMI, 1 to 3 ft",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "DGK Color Tools",
+      "model": "DKC-Pro chart set",
+      "quantity": 1,
+      "capabilities": "White balance and color reference",
+      "includes": "Pair of 5 × 7 inch charts",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "K&F Concept",
+      "model": "52 to 82 mm step-up ring",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    },
+    {
+      "category": "Production accessories",
+      "manufacturer": "SmallRig",
+      "model": "Leather camera shoulder strap",
+      "quantity": 1,
+      "capabilities": "",
+      "includes": "",
+      "daily": null,
+      "weekend": null,
+      "weekly": null
+    }
+  ],
+  "packages": [
+    {
+      "name": "Color accents",
+      "description": "Two compact RGB panels for details and practical accents, with a color reference for the camera team.",
+      "daily": null,
+      "items": [
+        {
+          "manufacturer": "DGK Color Tools",
+          "model": "DKC-Pro chart set",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "NEEWER",
+          "model": "SL90C",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "name": "Light shaping",
+      "description": "Choose a soft key or a tighter field of light. Bring a compatible Bowens fixture and suitable support. We’ll confirm the fit during prep.",
+      "daily": null,
+      "items": [
+        {
+          "manufacturer": "SUPON",
+          "model": "60 × 80 inch diffusion panel",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "amaran",
+          "model": "Octa Dome 120",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Nanlite",
+          "model": "Bowens projection attachment, 25° to 45°",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "name": "Tabletop cinematography",
+      "description": "I’ll plan and shoot a small detail sequence around a 40 mm lens and two color accents. We’ll agree on a compatible body, support and recording media in the brief.",
+      "daily": null,
+      "items": [
+        {
+          "manufacturer": "DGK Color Tools",
+          "model": "DKC-Pro chart set",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "Viltrox",
+          "model": "AF 40 mm f/2.5 FE",
+          "quantity": 1
+        },
+        {
+          "manufacturer": "NEEWER",
+          "model": "SL90C",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}

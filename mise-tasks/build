@@ -206,7 +206,7 @@ def packages_html(items: list[Item], packages: list[Package]) -> str:
   <div>
     <h3>{escape(package.name)}</h3>
     <p>{escape(package.description)}</p>
-    <p class="rate"><strong>{price(package.daily, 'day')}</strong> · Equipment only</p>
+    <p class="rate"><strong>{price(package.daily, 'day')}</strong> · Labor quoted separately</p>
     {inquiry(package.name, 'Request a quote')}
   </div>
   <ul>
@@ -221,7 +221,7 @@ def refresh(original: str, content: str) -> str:
         raise ValueError("Expected one catalog region per page")
     prefix, _, rest = original.partition(START)
     spaces = prefix.split("\n")[-1]
-    return prefix + START + "\n" + indent(content, spaces) + "\n" + spaces + END + rest.partition(END)[2]
+    return prefix + START + "\n" + indent("\n".join(line.rstrip() for line in content.splitlines()), spaces) + "\n" + spaces + END + rest.partition(END)[2]
 
 
 def build(site: Path, *, apply: bool, check: bool) -> int:
